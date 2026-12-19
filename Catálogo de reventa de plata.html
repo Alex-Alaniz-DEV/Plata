@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Catálogo de reventa de plata</title>
+<meta name="claude:search" content="Catálogo de joyería de plata para reventa. Cada pieza trae su costo por gramo; solo escribes los gramos y elige menudeo o mayoreo para ver el precio de venta. Registra ventas, descuenta inventario y muestra cuánto falta para recuperar la inversión. Diseño móvil con modo oscuro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#14181f;--mut:#667085;--bd:#e3e6ec;--ac:#2f6df6;--acx:#fff;--ok:#12a150;--bad:#e5484d;--in:#f1f3f7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#171b22;--tx:#eef1f6;--mut:#9aa4b5;--bd:#262c37;--ac:#6d98ff;--acx:#0b1020;--ok:#3ddc84;--bad:#ff6b70;--in:#1f242d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#171b22;--tx:#eef1f6;--mut:#9aa4b5;--bd:#262c37;--ac:#6d98ff;--acx:#0b1020;--ok:#3ddc84;--bad:#ff6b70;--in:#1f242d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--in);border-radius:12px;padding:10px 12px}
+.k small{display:block;color:var(--mut);font-size:12px}
+.k b{display:block;font-size:24px;line-height:1.2;margin-top:2px;word-break:break-word}
+.k span{font-size:12px;color:var(--mut)}
+.k input{font-size:22px;font-weight:700;padding:4px 6px;min-height:36px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+label{display:block;font-size:12px;color:var(--mut);margin:0 0 3px}
+input,select{width:100%;font:inherit;font-size:18px;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:11px 12px;min-height:46px}
+textarea{width:100%;font:13px ui-monospace,Menlo,monospace;color:var(--tx);background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:10px;min-height:90px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+button{font:inherit;font-weight:600;border:1px solid var(--bd);background:var(--in);color:var(--tx);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button.d{color:var(--bad)}
+button.s{min-height:40px;padding:8px 12px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.cat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t{text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;min-height:76px}
+.t b{font-size:16px;line-height:1.2}.t span{font-size:20px;font-weight:800}.t small{font-size:12px;color:var(--mut);font-weight:500}
+.t.on{border:2px solid var(--ac);background:var(--card)}
+.t.low{opacity:.5}
+.chips{display:flex;gap:8px;margin:6px 0 10px}.chips button{flex:1}
+.chips button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.res{background:var(--in);border-radius:14px;padding:12px;margin:10px 0}
+.big{font-size:44px;font-weight:800;line-height:1.1}
+.bar{height:14px;background:var(--in);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.hint{color:var(--mut);font-size:14px}
+.sv{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.sv:last-child{border:0}.sv b{font-size:16px}.sv .pr{font-size:20px;font-weight:800;white-space:nowrap;text-align:right}
+.er{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.er .full{grid-column:1/-1}
+details>summary{cursor:pointer;font-weight:700;font-size:17px;padding:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#06210f;font-weight:700;padding:12px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>💎 Mi catálogo de plata</h1><button class="s" id="th" type="button">🌓 Tema</button></header>
+
+<section class="card">
+  <div class="grid">
+    <div class="k"><small>Vendido</small><b id="sInc">$0</b><span id="sN"></span></div>
+    <div class="k"><small>Ganancia</small><b id="sGan">$0</b><span id="sMar"></span></div>
+    <div class="k"><small>Mi inversión</small><input id="cap" type="number" inputmode="decimal" min="0" step="100"></div>
+    <div class="k"><small>Mercancía que queda</small><b id="sRest">$0</b><span>a lo que me costó</span></div>
+  </div>
+  <div style="margin-top:12px"><b id="beT"></b><div class="bar"><i id="beB"></i></div><div class="hint" id="beS"></div></div>
+</section>
+
+<section class="card">
+  <h2>1. Toca la pieza</h2>
+  <div class="cat" id="cat"></div>
+</section>
+
+<section class="card" id="calc">
+  <h2>2. Pon los gramos</h2>
+  <div id="cIdle" class="hint">Elige una pieza del catálogo de arriba.</div>
+  <div id="cBox" hidden>
+    <div style="font-size:20px;font-weight:800" id="cName"></div>
+    <div class="hint" id="cCost"></div>
+    <div style="margin-top:12px"><label id="qL"></label><input id="qty" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+    <div class="chips" id="modes"><button type="button" data-g="100">Menudeo +100%</button><button type="button" data-g="50">Mayoreo +50%</button></div>
+    <div><label>Ganancia que quiero (%)</label><input id="gp" type="number" inputmode="decimal" min="0" step="any"></div>
+    <div class="res">
+      <small class="hint">Precio de venta</small>
+      <div class="big" id="rP">$0</div>
+      <div class="hint" id="rX" style="margin-top:6px"></div>
+    </div>
+    <div><label>Vendí a otro precio (opcional)</label><input id="pf" type="number" inputmode="decimal" min="0" step="any" placeholder="Igual al precio de arriba"></div>
+    <button class="p" id="sell" type="button" style="width:100%;margin-top:10px;font-size:18px">✅ Registrar venta</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Ventas</h2>
+  <div id="sales"></div>
+</section>
+
+<section class="card">
+  <details>
+    <summary>✏️ Editar mi lista de precios</summary>
+    <p class="hint">Aquí cambias nombres, costo por gramo y cuánto te queda de cada pieza. Los precios vienen de tu nota M-5234.</p>
+    <div id="edit"></div>
+    <div class="row" style="margin-top:10px"><button id="addI" type="button">＋ Agregar pieza</button><button class="d" id="rdef" type="button">Volver a la lista de la nota</button></div>
+  </details>
+</section>
+
+<section class="card">
+  <details>
+    <summary>💾 Respaldo</summary>
+    <textarea id="js" placeholder="Aquí aparece tu respaldo. También puedes pegar uno y tocar Importar."></textarea>
+    <div class="row" style="margin-top:8px"><button id="ex" type="button">Exportar</button><button id="cp" type="button">Copiar</button><button id="im" type="button">Importar</button></div>
+    <div class="row" style="margin-top:8px"><button class="d" id="rs" type="button">Borrar todas las ventas</button></div>
+    <div class="hint" id="bm" style="margin-top:8px"></div>
+  </details>
+</section>
+</div>
+<div id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var KEY='plata-catalogo-v2';
+var DEF=[
+{id:1,name:'Rosario',unit:'g',cost:60,stock:10.4},
+{id:2,name:'Pulso TXO',unit:'g',cost:52,stock:39.1},
+{id:3,name:'Cadena Nac.',unit:'g',cost:52,stock:63.2},
+{id:4,name:'Esclava TXO',unit:'g',cost:51,stock:16.4},
+{id:5,name:'Pulso T85',unit:'g',cost:55,stock:15.98},
+{id:6,name:'Cadena Ila',unit:'g',cost:78,stock:4.7},
+{id:7,name:'Arracada Extra lig.',unit:'g',cost:62,stock:4.3},
+{id:8,name:'Anillo Alambre',unit:'g',cost:50,stock:10.7},
+{id:9,name:'Arracada Pat. lig.',unit:'g',cost:57.6,stock:27.1},
+{id:10,name:'Arracada Redonda',unit:'g',cost:51,stock:8.3},
+{id:11,name:'Garantilla',unit:'pz',cost:160,stock:1},
+{id:12,name:'Arete violador',unit:'pz',cost:107,stock:1},
+{id:13,name:'Dije burro',unit:'g',cost:54,stock:8.9},
+{id:14,name:'Anillo Circonia',unit:'g',cost:57,stock:31},
+{id:15,name:'Medalla diamantada',unit:'g',cost:55,stock:8.7},
+{id:16,name:'Pieza dije',unit:'pz',cost:141,stock:2}];
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S={capital:14086,items:clone(DEF),sales:[],g:100,theme:''};
+var sel=null;
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&Array.isArray(o.items)&&Array.isArray(o.sales))S=Object.assign(S,o)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function n(v){var x=parseFloat(v);return isFinite(x)?x:0}
+function $$(v,d){return n(v).toLocaleString('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:0,maximumFractionDigits:d||0})}
+function num(v){return (+n(v).toFixed(2)).toLocaleString('es-MX')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function item(id){return S.items.filter(function(x){return x.id===id})[0]}
+function toast(t){var e=$('toast');e.textContent=t;e.className='on';setTimeout(function(){e.className=''},1800)}
+function applyTheme(){if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);else document.documentElement.removeAttribute('data-theme')}
+$('th').onclick=function(){var dark=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.theme=dark?'light':'dark';applyTheme();save()};
+
+/* Resumen */
+function summary(){
+  var inc=0,cost=0,rest=0;
+  S.sales.forEach(function(s){inc+=s.price;cost+=s.cost});
+  S.items.forEach(function(i){if(i.stock>0)rest+=i.stock*i.cost});
+  var gan=inc-cost,cap=n(S.capital),falta=Math.max(0,cap-inc);
+  $('sInc').textContent=$$(inc);$('sN').textContent=S.sales.length+' ventas';
+  $('sGan').textContent=$$(gan);$('sGan').className=gan>=0?'pos':'neg';
+  $('sMar').textContent=inc>0?'Margen: '+(gan/inc*100).toFixed(0)+'%':'Aún sin ventas';
+  $('sRest').textContent=$$(rest);
+  var pr=cap>0?Math.min(100,inc/cap*100):0;$('beB').style.width=pr+'%';
+  if(cap>0&&falta===0){$('beT').textContent='✅ ¡Ya recuperaste tu inversión!';$('beS').textContent='Todo lo que vendas ahora es ganancia limpia (más lo que aún te queda).'}
+  else{$('beT').textContent='Te faltan '+$$(falta)+' para recuperar tu inversión';$('beS').textContent=pr.toFixed(0)+'% recuperado'}
+}
+$('cap').oninput=function(){S.capital=n(this.value);save();summary()};
+
+/* Catálogo */
+function stockTxt(i){return 'quedan '+num(i.stock)+(i.unit==='g'?' g':' pz')}
+function catalog(){
+  var h='';
+  S.items.forEach(function(i){
+    h+='<button type="button" class="t'+(sel===i.id?' on':'')+(i.stock<=0?' low':'')+'" data-i="'+i.id+'"><b>'+esc(i.name)+'</b><span>'+$$(i.cost,2)+(i.unit==='g'?'/g':' c/u')+'</span><small>'+stockTxt(i)+'</small></button>';
+  });
+  $('cat').innerHTML=h||'<p class="hint">Tu catálogo está vacío. Agrega piezas en “Editar mi lista”.</p>';
+}
+$('cat').onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  sel=+b.dataset.i;var i=item(sel);
+  $('qty').value=i.unit==='pz'?1:'';$('pf').value='';
+  catalog();showCalc();$('calc').scrollIntoView({behavior:'smooth',block:'start'});
+  if(i.unit==='g')setTimeout(function(){$('qty').focus()},350);
+};
+
+/* Calculadora */
+function showCalc(){
+  var i=item(sel);$('cIdle').hidden=!!i;$('cBox').hidden=!i;if(!i)return;
+  $('cName').textContent=i.name;
+  $('cCost').textContent='Me costó '+$$(i.cost,2)+(i.unit==='g'?' por gramo':' cada una');
+  $('qL').textContent=i.unit==='g'?'Gramos que pesa la pieza':'Cantidad de piezas';
+  $('gp').value=S.g;setModes();calc();
+}
+function setModes(){var b=$('modes').children;for(var k=0;k<b.length;k++)b[k].className=(+b[k].dataset.g===n(S.g))?'on':''}
+function calcVals(){
+  var i=item(sel);if(!i)return null;
+  var q=n($('qty').value),cost=q*i.cost,raw=cost*(1+n(S.g)/100),price=q>0?Math.ceil(raw/5)*5:0;
+  return{i:i,q:q,cost:cost,price:price};
+}
+function calc(){
+  var v=calcVals();if(!v)return;
+  $('rP').textContent=$$(v.price);
+  var f=n($('pf').value),p=f>0?f:v.price,g=p-v.cost;
+  $('rX').textContent=v.q>0?'Te costó '+$$(v.cost,2)+' · Ganas '+$$(g,2)+(v.i.unit==='g'?' · '+$$(v.price/v.q,2)+' por gramo':''):'';
+  if(v.q>v.i.stock&&v.q>0)$('rX').textContent+=' · ⚠️ Pides más de lo que te queda';
+}
+$('modes').onclick=function(e){var b=e.target.closest('button');if(!b)return;S.g=+b.dataset.g;$('gp').value=S.g;setModes();save();calc()};
+$('gp').oninput=function(){S.g=n(this.value);setModes();save();calc()};
+$('qty').oninput=calc;$('pf').oninput=calc;
+$('sell').onclick=function(){
+  var v=calcVals();if(!v||v.q<=0){$('qty').focus();return}
+  var f=n($('pf').value),p=f>0?f:v.price;
+  S.sales.unshift({id:Date.now(),itemId:v.i.id,name:v.i.name,unit:v.i.unit,qty:v.q,cost:v.cost,price:p,date:new Date().toLocaleDateString('es-MX',{day:'numeric',month:'short'})});
+  v.i.stock=Math.max(0,+(v.i.stock-v.q).toFixed(3));
+  save();$('qty').value=v.i.unit==='pz'?1:'';$('pf').value='';
+  toast('Venta registrada: '+$$(p));renderAll();calc();
+};
+
+/* Ventas */
+function sales(){
+  var h='';
+  S.sales.forEach(function(s){
+    var g=s.price-s.cost;
+    h+='<div class="sv"><div><b>'+esc(s.name)+'</b><div class="hint">'+num(s.qty)+(s.unit==='g'?' g':' pz')+' · '+s.date+' · ganancia <span class="'+(g>=0?'pos':'neg')+'">'+$$(g,2)+'</span></div></div><div><div class="pr">'+$$(s.price)+'</div><button class="s d" data-s="'+s.id+'" type="button" style="margin-top:4px">Quitar</button></div></div>';
+  });
+  $('sales').innerHTML=h||'<p class="hint">Todavía no registras ventas.</p>';
+}
+function undo(s){var i=item(s.itemId);if(i)i.stock=+(i.stock+s.qty).toFixed(3)}
+$('sales').onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Seguro?';setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.textContent='Quitar'}},3000);return}
+  var id=+b.dataset.s,s=S.sales.filter(function(x){return x.id===id})[0];if(!s)return;
+  undo(s);S.sales=S.sales.filter(function(x){return x.id!==id});save();renderAll();calc();
+};
+
+/* Editar lista */
+function edit(){
+  var h='';
+  S.items.forEach(function(i){
+    h+='<div class="er"><div class="full"><label>Nombre</label><input data-i="'+i.id+'" data-f="name" value="'+esc(i.name)+'"></div>'+
+    '<div><label>Costo ($ por '+(i.unit==='g'?'gramo':'pieza')+')</label><input type="number" inputmode="decimal" step="any" data-i="'+i.id+'" data-f="cost" value="'+i.cost+'"></div>'+
+    '<div><label>Me queda ('+(i.unit==='g'?'gramos':'piezas')+')</label><input type="number" inputmode="decimal" step="any" data-i="'+i.id+'" data-f="stock" value="'+(+i.stock.toFixed(3))+'"></div>'+
+    '<div><label>Se vende por</label><select data-i="'+i.id+'" data-f="unit"><option value="g"'+(i.unit==='g'?' selected':'')+'>Gramo</option><option value="pz"'+(i.unit==='pz'?' selected':'')+'>Pieza</option></select></div>'+
+    '<div style="display:flex;align-items:flex-end"><button class="d" type="button" data-del="'+i.id+'" style="width:100%">Eliminar</button></div></div>';
+  });
+  $('edit').innerHTML=h;
+}
+$('edit').onchange=function(e){
+  var t=e.target,i=item(+t.dataset.i);if(!i||!t.dataset.f)return;
+  var f=t.dataset.f;i[f]=(f==='name'||f==='unit')?t.value:n(t.value);
+  save();catalog();summary();if(f==='unit')edit();showCalc();
+};
+$('edit').onclick=function(e){
+  var b=e.target.closest('button[data-del]');if(!b)return;
+  if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Seguro?';setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.textContent='Eliminar'}},3000);return}
+  var id=+b.dataset.del;S.items=S.items.filter(function(x){return x.id!==id});if(sel===id)sel=null;save();renderAll();showCalc();
+};
+$('addI').onclick=function(){S.items.push({id:Date.now(),name:'Pieza nueva',unit:'g',cost:0,stock:0});save();catalog();edit()};
+$('rdef').onclick=function(){
+  var b=this;
+  if(b.dataset.arm){S.items=clone(DEF);S.sales=[];sel=null;delete b.dataset.arm;b.textContent='Volver a la lista de la nota';save();renderAll();showCalc();toast('Lista restaurada')}
+  else{b.dataset.arm=1;b.textContent='Toca otra vez (borra ventas)';setTimeout(function(){delete b.dataset.arm;b.textContent='Volver a la lista de la nota'},3500)}
+};
+
+/* Respaldo */
+function msg(t){$('bm').textContent=t}
+$('ex').onclick=function(){$('js').value=JSON.stringify({capital:S.capital,g:S.g,items:S.items,sales:S.sales},null,1);msg('Listo. Cópialo y guárdalo en tus notas.')};
+$('cp').onclick=function(){
+  if(!$('js').value)$('ex').onclick();
+  var t=$('js');t.focus();t.select();
+  try{navigator.clipboard.writeText(t.value).then(function(){msg('Copiado ✔')},function(){document.execCommand('copy');msg('Copiado ✔')})}catch(e){try{document.execCommand('copy');msg('Copiado ✔')}catch(_){msg('Selecciona el texto y cópialo a mano.')}}
+};
+$('im').onclick=function(){
+  try{
+    var o=JSON.parse($('js').value);
+    if(!o||!Array.isArray(o.items)||!Array.isArray(o.sales))throw 0;
+    S.capital=n(o.capital)||S.capital;S.g=n(o.g)||S.g;S.items=o.items;S.sales=o.sales;sel=null;
+    save();renderAll();showCalc();msg('Importado ✔');
+  }catch(e){msg('No se pudo importar: el texto no es un respaldo válido.')}
+};
+$('rs').onclick=function(){
+  var b=this;
+  if(b.dataset.arm){S.sales.forEach(undo);S.sales=[];delete b.dataset.arm;b.textContent='Borrar todas las ventas';save();renderAll();calc();msg('Ventas borradas y mercancía devuelta al inventario.')}
+  else{b.dataset.arm=1;b.textContent='Toca otra vez para borrar todo';setTimeout(function(){delete b.dataset.arm;b.textContent='Borrar todas las ventas'},3500)}
+};
+
+function renderAll(){summary();catalog();sales();edit()}
+applyTheme();$('cap').value=S.capital;renderAll();showCalc();
+</script>
+</body>
+</html>
