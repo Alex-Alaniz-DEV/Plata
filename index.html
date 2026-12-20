@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <title>Catálogo de reventa de plata</title>
 <meta name="claude:search" content="Catálogo de joyería de plata para reventa. Cada pieza trae su costo por gramo; solo escribes los gramos y elige menudeo o mayoreo para ver el precio de venta. Registra ventas, descuenta inventario y muestra cuánto falta para recuperar la inversión. Diseño móvil con modo oscuro.">
+<meta name="theme-color" content="#0e1116">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--tx:#14181f;--mut:#667085;--bd:#e3e6ec;--ac:#2f6df6;--acx:#fff;--ok:#12a150;--bad:#e5484d;--in:#f1f3f7;
@@ -287,6 +290,7 @@ $('rs').onclick=function(){
 };
 
 function renderAll(){summary();catalog();sales();edit()}
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
 applyTheme();$('cap').value=S.capital;renderAll();showCalc();
 </script>
 </body>
